@@ -1,0 +1,10 @@
+schema_version: "1.0"
+project:
+  id: "backup-py"
+  name: "backup.py"
+vulnerability:
+  id: "backup-py-unsafe-deserialization-001"
+  type: unsafe_deserialization
+  file: "student/targets/backup-py/backup.py"
+  line: 769
+  function: "load_restore_state"

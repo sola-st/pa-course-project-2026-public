@@ -1,0 +1,10 @@
+schema_version: "1.0"
+project:
+  id: "fossier"
+  name: "fossier"
+vulnerability:
+  id: "fossier-sql-injection-001"
+  type: sql_injection
+  file: "student/targets/fossier/src/fossier/db.py"
+  line: 434
+  function: "get_report_stats"

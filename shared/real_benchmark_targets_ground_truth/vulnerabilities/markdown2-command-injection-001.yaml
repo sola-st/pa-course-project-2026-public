@@ -1,0 +1,10 @@
+schema_version: "1.0"
+project:
+  id: "markdown2"
+  name: "markdown2"
+vulnerability:
+  id: "markdown2-command-injection-001"
+  type: command_injection
+  file: "third_party/markdown2/lib/markdown2.py"
+  line: 4800
+  function: "main"

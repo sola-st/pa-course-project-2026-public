@@ -1,0 +1,10 @@
+schema_version: "1.0"
+project:
+  id: "fossier"
+  name: "fossier"
+vulnerability:
+  id: "fossier-code-injection-001"
+  type: code_injection
+  file: "student/targets/fossier/src/fossier/cli.py"
+  line: 633
+  function: "_cmd_rule_preview"
