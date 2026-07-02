@@ -16,8 +16,8 @@ run-target:
 	docker run --rm \
 		$(if $(wildcard .env),--env-file ".env") \
 		--user "$(RUN_USER)" \
-		-v "$(TARGETS_DIR)":/targets:ro \
-		-v "$(OUT)":/out \
+		-v "$(TARGETS_DIR)":/targets:ro,Z \
+		-v "$(OUT)":/out:Z \
 		--entrypoint /bin/sh \
 		$(IMAGE) \
 		-c 'find /out -mindepth 1 -maxdepth 1 -exec rm -rf {} +; analyze /targets /out $(TARGET)'
@@ -27,8 +27,8 @@ run-all:
 	docker run --rm \
 		$(if $(wildcard .env),--env-file ".env") \
 		--user "$(RUN_USER)" \
-		-v "$(TARGETS_DIR)":/targets:ro \
-		-v "$(OUT)":/out \
+		-v "$(TARGETS_DIR)":/targets:ro,Z \
+		-v "$(OUT)":/out:Z \
 		--entrypoint /bin/sh \
 		$(IMAGE) \
 		-c 'find /out -mindepth 1 -maxdepth 1 -exec rm -rf {} +; analyze /targets /out'
@@ -42,8 +42,8 @@ validate-exploit:
 		--read-only \
 		--tmpfs /tmp:rw,nosuid,nodev \
 		--tmpfs /work:rw,nosuid,nodev,mode=1777 \
-		-v "$(TARGETS_DIR)":/targets_src:ro \
-		-v "$(OUT)":/submission_out:ro \
+		-v "$(TARGETS_DIR)":/targets_src:ro,Z \
+		-v "$(OUT)":/submission_out:ro,Z \
 		-v "$(abspath $(VALIDATOR))":/validator.py:ro \
 		-w /work \
 		--entrypoint /bin/sh \
